@@ -6,9 +6,12 @@ import PolicyTocNav from "@/components/PolicyTocNav";
 import FAQAccordion, { FAQ_SECTIONS } from "@/components/FAQAccordion";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions (FAQ) | Luminex Logistics",
+  title: "Frequently Asked Questions (FAQ)",
   description:
     "Answers about booking, Consignment Security Number (CSN) tracking, recipient ID verification, and corporate billing at Luminex Logistics Ltd.",
+  alternates: {
+    canonical: "/faq",
+  },
 };
 
 const POLICY_LINKS = [

@@ -5,9 +5,12 @@ import PageHeader from "@/components/PageHeader";
 import { MessageSquare, PhoneCall, Truck, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Schedule Delivery | Luminex Logistics",
+  title: "Schedule Delivery",
   description:
     "Book a secure courier pickup across Ghana. Direct WhatsApp booking with our Bookings & Dispatch Desk or fast web booking with chain-of-custody verification.",
+  alternates: {
+    canonical: "/book",
+  },
 };
 
 const WORKFLOW_STEPS = [

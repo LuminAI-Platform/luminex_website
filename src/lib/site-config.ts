@@ -1,3 +1,9 @@
+const DEFAULT_SITE_URL = "https://www.luminex-logistics.com";
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+).replace(/\/+$/, "");
+
 export interface OpeningHourRule {
   label: string;
   /** Short weekday names matching Intl.DateTimeFormat("en-GB", { weekday: "short" }) */

@@ -9,9 +9,12 @@ import PolicyLayout, {
 } from "@/components/PolicyLayout";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions of Service | Luminex Logistics",
+  title: "Terms and Conditions of Service",
   description:
     "Official Terms and Conditions governing logistics, document transit, tracking, and technology services provided by Luminex Logistics Ltd. across Ghana.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 const SECTIONS = [

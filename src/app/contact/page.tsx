@@ -7,9 +7,12 @@ import AccraHoursStatus from "@/components/AccraHoursStatus";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Luminex Logistics",
+  title: "Contact Us",
   description:
     "Get in touch with Luminex Logistics. Reach our dispatch center in Accra via phone, email, WhatsApp, or visit our head office.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

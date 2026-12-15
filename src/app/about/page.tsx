@@ -5,9 +5,12 @@ import Team from "@/components/Team";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Us | Luminex Logistics — Ghana's Premier Secure Courier",
+  title: "About Us — Ghana's Premier Secure Courier",
   description:
     "Learn about Luminex Logistics Ltd., Ghana's leading secure document delivery company. Our story, mission, team, certifications, and commitment to precision logistics.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {
