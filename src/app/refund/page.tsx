@@ -8,9 +8,12 @@ import PolicyLayout, {
 } from "@/components/PolicyLayout";
 
 export const metadata: Metadata = {
-  title: "Refund, Cancellation & Rescheduling Policy | Luminex Logistics",
+  title: "Refund, Cancellation & Rescheduling Policy",
   description:
     "Official schedule and terms governing refunds, cancellations, rescheduling, and failed delivery protocols at Luminex Logistics Ltd.",
+  alternates: {
+    canonical: "/refund",
+  },
 };
 
 const SECTIONS = [

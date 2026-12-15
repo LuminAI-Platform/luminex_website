@@ -8,9 +8,12 @@ import PolicyLayout, {
 } from "@/components/PolicyLayout";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Luminex Logistics",
+  title: "Privacy Policy",
   description:
     "Official Privacy Policy detailing personal data processing, SentrySafe code-secured delivery protocols, AI logistics, and compliance with Ghana's Data Protection Act (Act 843).",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 const SECTIONS = [

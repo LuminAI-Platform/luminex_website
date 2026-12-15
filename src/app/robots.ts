@@ -1,7 +1,5 @@
-import { MetadataRoute } from "next";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.luminexlogistics.com";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site-config";
 
 /**
  * Generates search engine crawler instructions (robots.txt).

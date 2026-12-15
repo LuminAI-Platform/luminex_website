@@ -3,9 +3,12 @@ import { Metadata } from "next";
 import { TrackingWidget } from "@/components/TrackingWidget";
 
 export const metadata: Metadata = {
-  title: "Track Document | Luminex Logistics",
+  title: "Track Document",
   description:
     "Track your secure document consignment in real-time. Enter your Consignment Security Number (CSN) to verify chain-of-custody status.",
+  alternates: {
+    canonical: "/track",
+  },
 };
 
 export default function TrackingPage() {
