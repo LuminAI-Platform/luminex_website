@@ -87,6 +87,16 @@ const LEADERS: TeamMember[] = [
       transformOrigin: "50% 18%",
     },
   },
+  {
+    name: "William Otoo-Mensah",
+    role: "Aerial Operation Analyst",
+    bio: "Overseeing drone flight operations, coordinating delivery missions, monitoring flight safety and performance, supporting drone maintenance, and ensuring compliance with operational procedures and aviation safety standards",
+    photo: "/team/william.jpeg",
+    alt: "Portrait of William Otoo-Mensah, Aerial Operation Analyst",
+    imageStyle: { objectPosition: "50% 18%" },
+  },
+
+
 ];
 
 // ── Sub-components ───────────────────────────────────────────────────
