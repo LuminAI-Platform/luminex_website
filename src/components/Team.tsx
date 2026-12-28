@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import { Mail } from "lucide-react";
-import { FaLinkedinIn } from "react-icons/fa";
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -90,13 +89,11 @@ const LEADERS: TeamMember[] = [
   {
     name: "William Otoo-Mensah",
     role: "Aerial Operation Analyst",
-    bio: "Overseeing drone flight operations, coordinating delivery missions, monitoring flight safety and performance, supporting drone maintenance, and ensuring compliance with operational procedures and aviation safety standards",
+    bio: "Overseeing drone flight operations, coordinating delivery missions, monitoring flight safety and performance, supporting drone maintenance, and ensuring compliance with operational procedures and aviation safety standards.",
     photo: "/team/william.jpeg",
     alt: "Portrait of William Otoo-Mensah, Aerial Operation Analyst",
     imageStyle: { objectPosition: "50% 18%" },
   },
-
-
 ];
 
 // ── Sub-components ───────────────────────────────────────────────────
@@ -114,7 +111,14 @@ function MemberLinks({ member }: { member: TeamMember }) {
           aria-label={`${member.name} on LinkedIn`}
           className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 hover:text-navy-900 hover:border-slate-300 transition-colors"
         >
-          <FaLinkedinIn className="w-4 h-4" aria-hidden="true" />
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="w-4 h-4"
+            aria-hidden="true"
+          >
+            <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.25 8.22C14.32 8.22 13.45 9.28 12.97 10.02V8.5H9.6C9.64 9.45 9.6 19.5 9.6 19.5H12.97V13.36C12.97 13.03 12.99 12.71 13.09 12.47C13.35 11.82 13.95 11.14 14.96 11.14C16.28 11.14 16.81 12.14 16.81 13.61V19.5H20.18V13.02H20.44Z" />
+          </svg>
         </a>
       )}
       {member.email && (
