@@ -4,7 +4,7 @@ import os from "os";
 const isDev = process.env.NODE_ENV === "development";
 
 function getLocalDevOrigins(): string[] {
-  const origins = new Set<string>(["localhost", "127.0.0.1", "10.21.16.49"]);
+  const origins = new Set<string>(["localhost", "127.0.0.1"]);
   try {
     const interfaces = os.networkInterfaces();
     for (const list of Object.values(interfaces)) {
@@ -58,7 +58,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
-  allowedDevOrigins: getLocalDevOrigins(),
+  ...(isDev ? { allowedDevOrigins: getLocalDevOrigins() } : {}),
   async headers() {
     return [
       {
