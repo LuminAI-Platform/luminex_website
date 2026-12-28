@@ -128,7 +128,7 @@ export async function POST(request: Request) {
 
     if (resendApiKey) {
       try {
-        await fetch("https://api.resend.com/emails", {
+        const resendResponse = await fetch("https://api.resend.com/emails", {
           method: "POST",
           signal: AbortSignal.timeout(3500),
           headers: {
@@ -158,6 +158,14 @@ Luminex Logistics Dispatch Security System
             `,
           }),
         });
+
+        if (!resendResponse.ok) {
+          const errText = await resendResponse.text().catch(() => "");
+          console.error(
+            `[Contact Notification Resend Error ${resendResponse.status}]:`,
+            errText
+          );
+        }
       } catch (emailError) {
         console.error("[Email Notification Failed]:", emailError);
       }

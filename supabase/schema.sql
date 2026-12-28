@@ -91,6 +91,7 @@ BEGIN
 END;
 $$ language 'plpgsql';
 
+DROP TRIGGER IF EXISTS trigger_bookings_updated_at ON public.bookings;
 CREATE TRIGGER trigger_bookings_updated_at
     BEFORE UPDATE ON public.bookings
     FOR EACH ROW
@@ -102,44 +103,31 @@ ALTER TABLE public.tracking_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.testimonials ENABLE ROW LEVEL SECURITY;
 
--- 8. RLS Policies
--- ─── Bookings ───────────────────────────────────────────────────────
--- Service role has full access for server-side API route handlers
+-- 8. RLS Policies (Server-Side Only via service_role)
+-- All application reads/writes go through Next.js API Route Handlers with
+-- rate limiting, honeypot checks, and input sanitization using SUPABASE_SERVICE_ROLE_KEY.
+-- Blocking direct anon/public table access prevents clients from bypassing API protections.
+
+DROP POLICY IF EXISTS "Service role full access to bookings" ON public.bookings;
+DROP POLICY IF EXISTS "Enable insert for public" ON public.bookings;
 CREATE POLICY "Service role full access to bookings" ON public.bookings
     FOR ALL TO service_role USING (true) WITH CHECK (true);
 
--- Allow booking creation via server routes; block direct public table scraping of PII
-CREATE POLICY "Enable insert for public" ON public.bookings
-    FOR INSERT TO public WITH CHECK (true);
-
--- ─── Tracking Events ────────────────────────────────────────────────
--- Allow read of non-PII tracking milestones (filtered by CSN in /api/track/[csn])
-CREATE POLICY "Enable read tracking events" ON public.tracking_events
-    FOR SELECT TO public USING (true);
-
--- Allow server routes to insert initial tracking event and service_role to manage all events
-CREATE POLICY "Enable insert initial tracking event" ON public.tracking_events
-    FOR INSERT TO public WITH CHECK (step_number = 1);
-
+DROP POLICY IF EXISTS "Enable read tracking events" ON public.tracking_events;
+DROP POLICY IF EXISTS "Enable insert initial tracking event" ON public.tracking_events;
+DROP POLICY IF EXISTS "Service role manages tracking events" ON public.tracking_events;
 CREATE POLICY "Service role manages tracking events" ON public.tracking_events
     FOR ALL TO service_role USING (true) WITH CHECK (true);
 
--- ─── Inquiries ──────────────────────────────────────────────────────
--- Allow public to submit contact inquiries; only service_role can read
-CREATE POLICY "Enable insert for inquiries" ON public.inquiries
-    FOR INSERT TO public WITH CHECK (true);
+DROP POLICY IF EXISTS "Enable insert for inquiries" ON public.inquiries;
+DROP POLICY IF EXISTS "Service role reads inquiries" ON public.inquiries;
+DROP POLICY IF EXISTS "Service role full access to inquiries" ON public.inquiries;
+CREATE POLICY "Service role full access to inquiries" ON public.inquiries
+    FOR ALL TO service_role USING (true) WITH CHECK (true);
 
-CREATE POLICY "Service role reads inquiries" ON public.inquiries
-    FOR SELECT TO service_role USING (true);
-
--- ─── Testimonials ───────────────────────────────────────────────────
--- Allow reading approved testimonials and submitting new reviews via /api/testimonials
-CREATE POLICY "Enable read approved testimonials" ON public.testimonials
-    FOR SELECT TO public USING (is_approved = true);
-
-CREATE POLICY "Enable insert for testimonials" ON public.testimonials
-    FOR INSERT TO public WITH CHECK (rating >= 1 AND rating <= 5);
-
+DROP POLICY IF EXISTS "Enable read approved testimonials" ON public.testimonials;
+DROP POLICY IF EXISTS "Enable insert for testimonials" ON public.testimonials;
+DROP POLICY IF EXISTS "Service role full access to testimonials" ON public.testimonials;
 CREATE POLICY "Service role full access to testimonials" ON public.testimonials
     FOR ALL TO service_role USING (true) WITH CHECK (true);
 

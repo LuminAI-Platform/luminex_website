@@ -213,21 +213,53 @@ export async function POST(request: Request) {
 
       bookingId = data?.id ?? null;
 
-      // Create initial timeline step for custody tracking
-      const initialStep = {
-        booking_id: bookingId,
-        csn,
-        step_number: 1,
-        title: "Booking Request Logged",
-        description:
-          "Your delivery request has been received. Our Head of Operations will contact you to confirm pickup.",
-        status: "completed",
-        required_id: verificationProtocol.replace("_", " ").toUpperCase(),
-      };
+      // Create initial 4-stage custody tracking timeline so /track renders a full progress view immediately
+      const formattedRequiredId = verificationProtocol
+        .replace("_", " ")
+        .toUpperCase();
+      const initialSteps = [
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 1,
+          title: "Booking Request Logged",
+          description:
+            "Your delivery request has been received. Our Head of Operations will contact you to confirm pickup.",
+          status: "completed",
+        },
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 2,
+          title: "Pickup Confirmation & Dispatch",
+          description: "Confirming pickup details and assigning your courier.",
+          status: "in_progress",
+          assigned_courier: "Pending Assignment",
+          required_id: formattedRequiredId,
+        },
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 3,
+          title: "Out for Delivery",
+          description: "With your courier, on the way to destination.",
+          status: "pending",
+          event_timestamp: null,
+        },
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 4,
+          title: "Destination Handover",
+          description: "Waiting for recipient ID check and signature.",
+          status: "pending",
+          event_timestamp: null,
+        },
+      ];
 
       const { error: timelineError } = await supabase
         .from("tracking_events")
-        .insert([initialStep]);
+        .insert(initialSteps);
 
       if (timelineError) {
         console.error("[Supabase Database Error - Timeline Insert]:", timelineError);
@@ -288,7 +320,7 @@ export async function POST(request: Request) {
 
     if (resendApiKey) {
       try {
-        await fetch("https://api.resend.com/emails", {
+        const resendResponse = await fetch("https://api.resend.com/emails", {
           method: "POST",
           signal: AbortSignal.timeout(3500),
           headers: {
@@ -328,6 +360,14 @@ Luminex Logistics Automated Dispatch Engine
             `,
           }),
         });
+
+        if (!resendResponse.ok) {
+          const errText = await resendResponse.text().catch(() => "");
+          console.error(
+            `[Staff Notification Resend Error ${resendResponse.status}]:`,
+            errText
+          );
+        }
       } catch (notifErr) {
         console.error("[Staff Notification Dispatch Failed]:", notifErr);
       }
