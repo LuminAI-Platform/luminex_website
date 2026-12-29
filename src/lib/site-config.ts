@@ -17,6 +17,8 @@ export const SITE_CONFIG = {
   registrationNumber: "CS120930824",
   tin: "C0064381064",
   address: "H302 Sowah Larbi Ave, Accra, Ghana",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=H302+Sowah+Larbi+Ave+Accra+Ghana",
   email: "luminexlogisticsltd@gmail.com",
   timezone: "Africa/Accra",
   desks: {

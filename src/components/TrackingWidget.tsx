@@ -10,6 +10,7 @@ import {
   AlertCircle,
   X,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -208,11 +209,17 @@ export function TrackingWidget() {
         setActiveData(steps);
         setActiveCSN(data.csn || trimmedCSN);
         setIsSample(Boolean(data.isSample));
+        trackEvent("tracking_lookup", {
+          found: true,
+          is_sample: Boolean(data.isSample),
+        });
       } catch (err: unknown) {
         // Ignore silent aborts triggered when the user starts a newer action
         if (err instanceof Error && err.name === "AbortError" && !timedOut) {
           return;
         }
+
+        trackEvent("tracking_lookup", { found: false });
 
         setActiveData(null);
         setActiveCSN("");

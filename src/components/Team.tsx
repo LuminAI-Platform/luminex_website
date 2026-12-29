@@ -138,7 +138,7 @@ function MemberLinks({ member }: { member: TeamMember }) {
 
 export default function Team() {
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="mb-10 sm:mb-12">
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-red-600 mb-2">
@@ -154,21 +154,21 @@ export default function Team() {
         </p>
       </div>
 
-      {/* Equal & Uniform Responsive Team Grid (1-col Mobile / 2-col Tablet / 3-col Desktop) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      {/* Equal & Uniform Responsive Team Grid (1-col Mobile / 2-col Tablet / 4-col Desktop for 2 even rows of 4) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
         {LEADERS.map((leader) => (
           <article
             key={leader.name}
-            className="max-w-md mx-auto w-full sm:max-w-none h-full bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 motion-safe:hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200"
+            className="max-w-md mx-auto w-full sm:max-w-none h-full bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 motion-safe:hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200"
           >
             <div className="flex-1 flex flex-col">
               {/* Uniform Explicit-Height Portrait Frame (guarantees non-zero height across all browsers) */}
-              <div className="relative w-full h-64 lg:h-72 shrink-0 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-4">
+              <div className="relative w-full h-64 lg:h-56 xl:h-60 shrink-0 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-4">
                 <Image
                   src={leader.photo}
                   alt={leader.alt}
                   fill
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 340px"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
                   className="object-cover"
                   style={leader.imageStyle}
                 />

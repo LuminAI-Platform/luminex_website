@@ -154,7 +154,7 @@ export default function AboutPage() {
       </section>
 
       {/* Section 5: Leadership Team */}
-      <section id="about-team" className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="about-team" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Team />
       </section>
 
@@ -204,6 +204,17 @@ export default function AboutPage() {
                     </React.Fragment>
                   ))}
                 </span>
+              </div>
+              <div className="pt-2 border-t border-slate-200">
+                <a
+                  href={SITE_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red-600 hover:text-brand-red-700 hover:underline transition-colors"
+                >
+                  <span>Open in Google Maps</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </div>
