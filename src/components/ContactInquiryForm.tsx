@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Building2,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -168,6 +169,10 @@ export default function ContactInquiryForm() {
       }
 
       setSubmitted(true);
+      trackEvent("contact_submitted", {
+        subject: formData.subject,
+        is_corporate: isCorporateRequest,
+      });
     } catch (err: unknown) {
       if (timedOut) {
         setErrorMessage(

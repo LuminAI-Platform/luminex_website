@@ -5,7 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
-import { SITE_URL } from "@/lib/site-config";
+import { SITE_CONFIG, SITE_URL } from "@/lib/site-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -88,12 +88,12 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "DeliveryService"],
-  name: "Luminex Logistics Ltd.",
+  name: SITE_CONFIG.entityName,
   image: `${SITE_URL}/logo.jpeg`,
   "@id": `${SITE_URL}#organization`,
   url: SITE_URL,
-  telephone: "+233545975896",
-  email: "luminexlogisticsltd@gmail.com",
+  telephone: SITE_CONFIG.desks.bookings.tel,
+  email: SITE_CONFIG.email,
   address: {
     "@type": "PostalAddress",
     streetAddress: "H302 Sowah Larbi Ave",
@@ -152,8 +152,16 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-slate-50 text-gray-900 antialiased font-sans"
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-navy-950 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-red-500"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <div className="flex-1 flex flex-col">{children}</div>
+        <div id="main-content" className="flex-1 flex flex-col">
+          {children}
+        </div>
         <Footer />
         <CookieConsent />
       </body>

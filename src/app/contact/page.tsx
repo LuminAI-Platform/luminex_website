@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const { bookings, customerRelations } = SITE_CONFIG.desks;
+
   return (
     <main className="bg-bg-light py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,26 +52,26 @@ export default function ContactPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">
-                        Bookings &amp; Dispatch
+                        {bookings.label}
                       </p>
                       <h3 className="font-semibold text-navy-900 text-sm mt-0.5">
-                        Head of Operations
+                        {bookings.role}
                       </h3>
                       <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
                         Coordinates pickup windows, manifests, and fleet dispatch.
                       </p>
                       <div className="flex items-center gap-3 mt-2 text-xs font-semibold flex-wrap">
                         <a
-                          href="https://wa.me/233545975896"
+                          href={`https://wa.me/${bookings.wa}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-emerald-700 hover:text-emerald-800 underline whitespace-nowrap"
                         >
-                          WhatsApp: +233 54 597 5896
+                          WhatsApp: {bookings.display}
                         </a>
                         <span className="text-slate-300">|</span>
                         <a
-                          href="tel:+233545975896"
+                          href={`tel:${bookings.tel}`}
                           className="text-navy-900 hover:underline"
                         >
                           Call
@@ -87,24 +89,24 @@ export default function ContactPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[11px] font-semibold text-brand-red-700 uppercase tracking-wider">
-                        Support &amp; Refunds
+                        {customerRelations.label}
                       </p>
                       <h3 className="font-semibold text-navy-900 text-sm mt-0.5">
-                        Customer Relations Office
+                        {customerRelations.role}
                       </h3>
                       <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
                         For customer service, invoice assistance, and refund claims.
                       </p>
                       <div className="flex items-center gap-3 mt-2 text-xs font-semibold flex-wrap">
                         <a
-                          href="tel:+233596464461"
+                          href={`tel:${customerRelations.tel}`}
                           className="text-navy-900 hover:text-brand-red-600 underline whitespace-nowrap"
                         >
-                          Tel: +233 59 646 4461
+                          Tel: {customerRelations.display}
                         </a>
                         <span className="text-slate-300">|</span>
                         <a
-                          href="https://wa.me/233596464461"
+                          href={`https://wa.me/${customerRelations.wa}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-emerald-700 hover:underline"
@@ -119,7 +121,7 @@ export default function ContactPage() {
                 {/* 3. Direct Email & Headquarters */}
                 <div className="pt-2 border-t border-slate-100 space-y-2">
                   <a
-                    href="mailto:luminexlogisticsltd@gmail.com"
+                    href={`mailto:${SITE_CONFIG.email}`}
                     className="flex items-start gap-3 p-2.5 -mx-2.5 rounded-lg hover:bg-slate-50 transition-colors"
                   >
                     <div className="w-9 h-9 rounded-md bg-brand-red-50 flex items-center justify-center text-brand-red-600 shrink-0">
@@ -130,12 +132,17 @@ export default function ContactPage() {
                         Official Corporate Email
                       </h3>
                       <p className="text-xs text-slate-600 break-all">
-                        luminexlogisticsltd@gmail.com
+                        {SITE_CONFIG.email}
                       </p>
                     </div>
                   </a>
 
-                  <div className="flex items-start gap-3 p-2.5 -mx-2.5">
+                  <a
+                    href={SITE_CONFIG.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 p-2.5 -mx-2.5 rounded-lg hover:bg-slate-50 transition-colors group"
+                  >
                     <div className="w-9 h-9 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
                       <MapPin className="w-4 h-4" />
                     </div>
@@ -144,10 +151,13 @@ export default function ContactPage() {
                         Accra Headquarters
                       </h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        H302 Sowah Larbi Ave, Accra, Ghana
+                        {SITE_CONFIG.address}
                       </p>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-red-600 group-hover:underline mt-0.5">
+                        Get Directions <span aria-hidden="true">→</span>
+                      </span>
                     </div>
-                  </div>
+                  </a>
 
                   <div className="flex items-start gap-3 p-2.5 -mx-2.5">
                     <div className="w-9 h-9 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">

@@ -43,16 +43,26 @@ export default function Navbar() {
     }
   }
 
-  // ── Body scroll lock when mobile drawer is open ────────────────────
+  // ── Body scroll lock + Escape-to-close when mobile drawer is open ──
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!isOpen) {
       document.body.style.overflow = "";
+      return;
     }
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
 
@@ -208,7 +218,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200 py-3 sm:py-4 shadow-xs">
+    <>
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/85 border-b border-slate-200/90 py-3 sm:py-4 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* ── Brand Logo ──────────────────────────────────────────── */}
         <Link
@@ -320,6 +331,7 @@ export default function Navbar() {
       {/* ── Mobile Drawer (animated slide-down) ──────────────────── */}
       <div
         ref={drawerRef}
+        inert={!isOpen}
         className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
           }`}
         aria-hidden={!isOpen}
@@ -375,5 +387,15 @@ export default function Navbar() {
         </div>
       </div>
     </header>
+
+      {/* Mobile Drawer Backdrop Overlay (closes menu on outside tap) */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-40 bg-navy-950/25 backdrop-blur-[1px] lg:hidden"
+        />
+      )}
+    </>
   );
 }

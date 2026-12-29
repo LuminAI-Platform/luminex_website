@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import {
   MapPin,
   Truck,
@@ -13,6 +14,8 @@ import {
   UserCheck,
   ArrowRight,
 } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
+import { trackEvent } from "@/lib/analytics";
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -47,8 +50,8 @@ const VERIFICATION_OPTIONS = [
   { value: "corporate_seal", label: "Corporate Seal / Authorized Signatory" },
 ] as const;
 
-const HEAD_OF_OPS_PHONE = "+233 54 597 5896";
-const HEAD_OF_OPS_WA_NUMBER = "233545975896";
+const HEAD_OF_OPS_PHONE = SITE_CONFIG.desks.bookings.display;
+const HEAD_OF_OPS_WA_NUMBER = SITE_CONFIG.desks.bookings.wa;
 
 // ── Shared Styles ────────────────────────────────────────────────────
 
@@ -147,6 +150,9 @@ export function ContactForm() {
       }
 
       setGeneratedCSN(data.csn);
+      trackEvent("booking_submitted", {
+        verification_protocol: formData.verificationProtocol,
+      });
     } catch (err: unknown) {
       if (timedOut) {
         setErrorMessage(
@@ -213,6 +219,9 @@ export function ContactForm() {
           href={directWhatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent("whatsapp_click", { location: "booking_fast_track" })
+          }
           className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition-all duration-200 shadow-sm hover:shadow-md shrink-0 group"
         >
           <MessageSquareText className="w-4 h-4 text-navy-950" aria-hidden="true" />
@@ -507,9 +516,15 @@ export function ContactForm() {
               <div className="font-mono font-black text-brand-red-600 text-xl tracking-wider text-center py-1">
                 {generatedCSN}
               </div>
-              <p className="text-[11px] text-slate-500 text-center">
-                Save this reference code to track your document in real-time.
-              </p>
+              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500">
+                <span>Save this reference code to track in real time.</span>
+                <Link
+                  href={`/track?csn=${encodeURIComponent(generatedCSN)}`}
+                  className="font-semibold text-navy-900 hover:text-brand-red-600 underline whitespace-nowrap"
+                >
+                  Track now →
+                </Link>
+              </div>
             </div>
 
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-left text-xs text-emerald-900 space-y-1.5">
@@ -527,6 +542,11 @@ export function ContactForm() {
                 href={postBookingWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("whatsapp_click", {
+                    location: "booking_confirmation_modal",
+                  })
+                }
                 className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-sm transition-colors duration-200 flex items-center justify-center gap-2 shadow-sm"
               >
                 <MessageSquareText className="w-4 h-4" />

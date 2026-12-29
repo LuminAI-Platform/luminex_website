@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { updateAnalyticsConsent } from "@/lib/analytics";
 
 const CONSENT_KEY = "lmx_cookie_consent";
 const CONSENT_VERSION = 1;
@@ -36,6 +37,7 @@ export default function CookieConsent() {
               parsed.status === "essential-only")
           ) {
             setConsent(parsed.status);
+            updateAnalyticsConsent(parsed.status === "accepted");
           } else {
             localStorage.removeItem(CONSENT_KEY);
           }
@@ -84,6 +86,7 @@ export default function CookieConsent() {
       // Continue for the current session if storage fails.
     }
 
+    updateAnalyticsConsent(status === "accepted");
     setIsClosing(true);
 
     window.setTimeout(() => {

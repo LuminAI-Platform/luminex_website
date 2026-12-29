@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldAlert, ArrowLeft, Truck, Phone } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 /**
  * Custom branded 404 page for Luminex Logistics.
@@ -48,11 +49,11 @@ export default function NotFound() {
           <p className="text-xs text-slate-400">
             Need urgent assistance? Contact customer support at{" "}
             <a
-              href="tel:+233596464461"
+              href={`tel:${SITE_CONFIG.desks.customerRelations.tel}`}
               className="text-brand-red-600 font-semibold hover:underline inline-flex items-center gap-1"
             >
               <Phone className="w-3 h-3 inline" />
-              +233 59 646 4461
+              {SITE_CONFIG.desks.customerRelations.display}
             </a>
           </p>
         </div>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
+import HomeCtaBanner from "@/components/HomeCtaBanner";
 
 export const metadata: Metadata = {
   alternates: {
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <Services />
       <Testimonials />
+      <HomeCtaBanner />
     </main>
   );
 }
