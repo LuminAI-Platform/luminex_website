@@ -6,6 +6,7 @@ import {
   saveLocalConsignment,
 } from "@/lib/supabase";
 import { createRateLimiter } from "@/lib/rate-limit";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 /** Rate limiter: 5 booking submissions per IP per 60 seconds. */
 const bookingLimiter = createRateLimiter({
@@ -316,7 +317,7 @@ export async function POST(request: Request) {
     // Isolated in try/catch with 3.5s timeout so email failure never blocks successful booking
     const resendApiKey = process.env.RESEND_API_KEY;
     const notificationEmail =
-      process.env.NOTIFICATION_EMAIL_TO || "luminexlogisticsltd@gmail.com";
+      process.env.NOTIFICATION_EMAIL_TO || SITE_CONFIG.dispatchEmail;
 
     if (resendApiKey) {
       try {
@@ -330,7 +331,7 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             from:
               process.env.RESEND_FROM_EMAIL ||
-              "Luminex Dispatch <onboarding@resend.dev>",
+              `Luminex Dispatch <${SITE_CONFIG.dispatchEmail}>`,
             to: [notificationEmail],
             reply_to: sanitizedBooking.sender_email,
             subject: `[New Booking] CSN ${csn} — Pickup from ${sanitizedBooking.sender_name}`,

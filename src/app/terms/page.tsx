@@ -7,6 +7,7 @@ import PolicyLayout, {
   PolicyTable,
   type PolicySectionDef,
 } from "@/components/PolicyLayout";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions of Service",
@@ -536,10 +537,10 @@ export default function TermsPage() {
           <p>
             <strong className="text-navy-900">Email:</strong>{" "}
             <a
-              href="mailto:luminexlogisticsltd@gmail.com"
+              href={`mailto:${SITE_CONFIG.email}`}
               className="text-brand-red-600 hover:underline"
             >
-              luminexlogisticsltd@gmail.com
+              {SITE_CONFIG.email}
             </a>
           </p>
           <p>

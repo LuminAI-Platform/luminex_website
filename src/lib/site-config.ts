@@ -19,7 +19,8 @@ export const SITE_CONFIG = {
   address: "H302 Sowah Larbi Ave, Accra, Ghana",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=H302+Sowah+Larbi+Ave+Accra+Ghana",
-  email: "luminexlogisticsltd@gmail.com",
+  email: "info@luminex-logistics.com",
+  dispatchEmail: "dispatch@luminex-logistics.com",
   timezone: "Africa/Accra",
   desks: {
     bookings: {
