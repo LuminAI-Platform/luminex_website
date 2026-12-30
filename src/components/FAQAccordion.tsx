@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { ChevronDown, Search, X, ArrowRight } from "lucide-react";
 import type { PolicySectionDef } from "@/components/PolicyTocNav";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 // ── Types & Single-Source Category Config ────────────────────────────
 
@@ -126,8 +127,7 @@ export const FAQ_CATEGORIES: readonly FAQCategory[] = [
       {
         id: "customer-relations-contact",
         question: "Who handles customer support escalations, billing issues, or refunds?",
-        answer:
-          "Contact our Customer Relations Office on +233 59 646 4461 (call or WhatsApp) or email luminexlogisticsltd@gmail.com. Claims are acknowledged within 1 business day and resolved within 3–5 business days.",
+        answer: `Contact our Customer Relations Office on ${SITE_CONFIG.desks.customerRelations.display} (call or WhatsApp) or email ${SITE_CONFIG.email}. Claims are acknowledged within 1 business day and resolved within 3–5 business days.`,
       },
       {
         id: "cancellation-policy",

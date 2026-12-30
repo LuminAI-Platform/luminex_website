@@ -70,7 +70,7 @@ const LEADERS: TeamMember[] = [
     name: "Virtus Dakura",
     role: "Senior Engineer",
     bio: "Full-stack software engineer architecting high-performance digital platforms, scalable cloud infrastructure, and secure real-time tracking systems powering Luminex.",
-    photo: "/team/virtus.png",
+    photo: "/team/virtus.jpg",
     alt: "Portrait of Virtus Dakura, Senior Engineer",
     imageStyle: { objectPosition: "50% 18%" },
   },

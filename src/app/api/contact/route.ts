@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 /** Rate limiter: 10 contact submissions per IP per 60 seconds. */
 const contactLimiter = createRateLimiter({
@@ -124,7 +125,7 @@ export async function POST(request: Request) {
     // the system will forward the notification to the dispatch desk.
     const resendApiKey = process.env.RESEND_API_KEY;
     const notificationRecipient =
-      process.env.NOTIFICATION_EMAIL_TO || "luminexlogisticsltd@gmail.com";
+      process.env.NOTIFICATION_EMAIL_TO || SITE_CONFIG.email;
 
     if (resendApiKey) {
       try {
@@ -138,7 +139,7 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             from:
               process.env.RESEND_FROM_EMAIL ||
-              "Luminex Inquiries <onboarding@resend.dev>",
+              `Luminex Inquiries <${SITE_CONFIG.email}>`,
             to: [notificationRecipient],
             reply_to: sanitizedData.email,
             subject: `[Dispatch Inquiry] ${sanitizedData.subject} — ${sanitizedData.fullName}`,

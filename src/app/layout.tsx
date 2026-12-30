@@ -52,10 +52,10 @@ export const metadata: Metadata = {
     siteName: "Luminex Logistics",
     images: [
       {
-        url: "/hero-fold.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Luminex Logistics — Secure Document Courier Ghana",
+        alt: "Luminex Logistics — Secure Document Delivery Across Ghana",
       },
     ],
     locale: "en_GH",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "Luminex Logistics | Secure Document Delivery Ghana",
     description:
       "Precision document courier network with verified chain of custody and real-time tracking in Ghana.",
-    images: ["/hero-fold.jpg"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
