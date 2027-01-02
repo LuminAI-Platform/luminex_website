@@ -103,10 +103,19 @@ ALTER TABLE public.tracking_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.testimonials ENABLE ROW LEVEL SECURITY;
 
--- 8. RLS Policies (Server-Side Only via service_role)
+-- 8. RLS Policies & Explicit Grants (Server-Side Only via service_role)
 -- All application reads/writes go through Next.js API Route Handlers with
 -- rate limiting, honeypot checks, and input sanitization using SUPABASE_SERVICE_ROLE_KEY.
 -- Blocking direct anon/public table access prevents clients from bypassing API protections.
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON TABLE
+    public.bookings,
+    public.tracking_events,
+    public.inquiries,
+    public.testimonials
+TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
 
 DROP POLICY IF EXISTS "Service role full access to bookings" ON public.bookings;
 DROP POLICY IF EXISTS "Enable insert for public" ON public.bookings;
