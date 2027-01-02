@@ -8,9 +8,9 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/+$/, "");
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim();
+const supabaseServiceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
 export interface LocalTimelineStep {
   id: string;
@@ -187,9 +187,14 @@ class PostgrestQueryBuilder<T = Record<string, unknown>>
 
   constructor(baseUrl: string, apiKey: string, table: string) {
     this.url = new URL(`${baseUrl}/rest/v1/${table}`);
+    // Supabase legacy JWT keys ("eyJ...") require Authorization: Bearer, while
+    // new secret/publishable keys ("sb_secret_..." / "sb_publishable_...") must
+    // be sent in the `apikey` header only.
+    const trimmedKey = apiKey.trim();
+    const isJwtKey = trimmedKey.split(".").length === 3 && trimmedKey.startsWith("eyJ");
     this.headers = {
-      apikey: apiKey,
-      Authorization: `Bearer ${apiKey}`,
+      apikey: trimmedKey,
+      ...(isJwtKey ? { Authorization: `Bearer ${trimmedKey}` } : {}),
       "Content-Type": "application/json",
     };
   }
