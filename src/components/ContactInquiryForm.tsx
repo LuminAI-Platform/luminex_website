@@ -62,7 +62,7 @@ const SELECT_CLASS =
  * Contact & Corporate Access Request form with built-in multi-tier spam protection:
  * - Preselects Corporate Portal mode only when navigated with `?intent=corporate`
  * - Leaves Request Type & Volume unselected with explicit placeholders otherwise
- * - Synchronous double-click lock & 8s network timeout
+ * - Synchronous double-click lock & 15s network timeout
  */
 export default function ContactInquiryForm() {
   const [formData, setFormData] = useState<InquiryFormData>(INITIAL_FORM_DATA);
@@ -128,7 +128,7 @@ export default function ContactInquiryForm() {
     const timeoutId = window.setTimeout(() => {
       timedOut = true;
       controller.abort();
-    }, 8000);
+    }, 15000);
 
     setIsSubmitting(true);
     setErrorMessage(null);

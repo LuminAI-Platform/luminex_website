@@ -164,7 +164,7 @@ export function TrackingWidget() {
       const timeoutId = window.setTimeout(() => {
         timedOut = true;
         controller.abort();
-      }, 6500);
+      }, 12000);
 
       setIsLoading(true);
       setErrorMessage(null);

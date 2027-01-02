@@ -212,7 +212,7 @@ export default function Testimonials() {
     const timeoutId = window.setTimeout(() => {
       timedOut = true;
       controller.abort();
-    }, 8000);
+    }, 15000);
 
     clearErrorTimer();
     setIsSubmitting(true);

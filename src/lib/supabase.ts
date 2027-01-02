@@ -233,7 +233,7 @@ class PostgrestQueryBuilder<T = Record<string, unknown>>
         headers: this.headers,
         body: this.bodyData,
         cache: "no-store",
-        signal: AbortSignal.timeout(4500),
+        signal: AbortSignal.timeout(6000),
       });
 
       const text = await response.text();

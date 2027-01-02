@@ -115,7 +115,7 @@ export function ContactForm() {
     const timeoutId = window.setTimeout(() => {
       timedOut = true;
       controller.abort();
-    }, 8000);
+    }, 15000);
 
     setIsSubmitting(true);
     setErrorMessage(null);
