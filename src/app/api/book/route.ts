@@ -213,58 +213,6 @@ export async function POST(request: Request) {
       }
 
       bookingId = data?.id ?? null;
-
-      // Create initial 4-stage custody tracking timeline so /track renders a full progress view immediately
-      const formattedRequiredId = verificationProtocol
-        .replace("_", " ")
-        .toUpperCase();
-      const initialSteps = [
-        {
-          booking_id: bookingId,
-          csn,
-          step_number: 1,
-          title: "Booking Request Logged",
-          description:
-            "Your delivery request has been received. Our Head of Operations will contact you to confirm pickup.",
-          status: "completed",
-        },
-        {
-          booking_id: bookingId,
-          csn,
-          step_number: 2,
-          title: "Pickup Confirmation & Dispatch",
-          description: "Confirming pickup details and assigning your courier.",
-          status: "in_progress",
-          assigned_courier: "Pending Assignment",
-          required_id: formattedRequiredId,
-        },
-        {
-          booking_id: bookingId,
-          csn,
-          step_number: 3,
-          title: "Out for Delivery",
-          description: "With your courier, on the way to destination.",
-          status: "pending",
-          event_timestamp: null,
-        },
-        {
-          booking_id: bookingId,
-          csn,
-          step_number: 4,
-          title: "Destination Handover",
-          description: "Waiting for recipient ID check and signature.",
-          status: "pending",
-          event_timestamp: null,
-        },
-      ];
-
-      const { error: timelineError } = await supabase
-        .from("tracking_events")
-        .insert(initialSteps);
-
-      if (timelineError) {
-        console.error("[Supabase Database Error - Timeline Insert]:", timelineError);
-      }
     } else {
       console.warn(
         `[Supabase Unconfigured] Generated local booking ref: CSN=${csn} (Sender: ${sanitizedBooking.sender_name})`
@@ -313,17 +261,77 @@ export async function POST(request: Request) {
       expiresAt: Date.now() + 60_000,
     });
 
-    // ── Tier 5: Non-blocking Staff Notification (Email / Webhook) ────
-    // Isolated in try/catch with 3.5s timeout so email failure never blocks successful booking
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const notificationEmail =
-      process.env.NOTIFICATION_EMAIL_TO || SITE_CONFIG.dispatchEmail;
+    // ── Tier 5: Tracking Timeline Seed + Staff Notification (Parallel) ──
+    // Run tracking_events insert and Resend email concurrently to cut response time.
+    const timelineTask = (async () => {
+      if (!supabase) return;
 
-    if (resendApiKey) {
+      const formattedRequiredId = verificationProtocol
+        .replace("_", " ")
+        .toUpperCase();
+      const initialSteps = [
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 1,
+          title: "Booking Request Logged",
+          description:
+            "Your delivery request has been received. Our Head of Operations will contact you to confirm pickup.",
+          status: "completed",
+        },
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 2,
+          title: "Pickup Confirmation & Dispatch",
+          description: "Confirming pickup details and assigning your courier.",
+          status: "in_progress",
+          assigned_courier: "Pending Assignment",
+          required_id: formattedRequiredId,
+        },
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 3,
+          title: "Out for Delivery",
+          description: "With your courier, on the way to destination.",
+          status: "pending",
+          event_timestamp: null,
+        },
+        {
+          booking_id: bookingId,
+          csn,
+          step_number: 4,
+          title: "Destination Handover",
+          description: "Waiting for recipient ID check and signature.",
+          status: "pending",
+          event_timestamp: null,
+        },
+      ];
+
+      const { error: timelineError } = await supabase
+        .from("tracking_events")
+        .insert(initialSteps);
+
+      if (timelineError) {
+        console.error(
+          "[Supabase Database Error - Timeline Insert]:",
+          timelineError
+        );
+      }
+    })();
+
+    const emailTask = (async () => {
+      const resendApiKey = process.env.RESEND_API_KEY;
+      const notificationEmail =
+        process.env.NOTIFICATION_EMAIL_TO || SITE_CONFIG.dispatchEmail;
+
+      if (!resendApiKey) return;
+
       try {
         const resendResponse = await fetch("https://api.resend.com/emails", {
           method: "POST",
-          signal: AbortSignal.timeout(3500),
+          signal: AbortSignal.timeout(5000),
           headers: {
             Authorization: `Bearer ${resendApiKey}`,
             "Content-Type": "application/json",
@@ -372,7 +380,9 @@ Luminex Logistics Automated Dispatch Engine
       } catch (notifErr) {
         console.error("[Staff Notification Dispatch Failed]:", notifErr);
       }
-    }
+    })();
+
+    await Promise.allSettled([timelineTask, emailTask]);
 
     return NextResponse.json({
       success: true,

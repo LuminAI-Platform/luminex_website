@@ -96,42 +96,52 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
     };
 
-    // ── Tier 4: Database Persistence (Supabase PostgreSQL) ────────────
+    // ── Tier 4 & 5: Database Persistence + Email Notification (Parallel) ──
+    // Run Supabase insert and Resend dispatch concurrently so total latency is
+    // max(db, email) instead of db + email, preventing client timeouts on cold starts.
     const supabase = getSupabaseServerClient();
+    const resendApiKey = process.env.RESEND_API_KEY;
+    const notificationRecipient =
+      process.env.NOTIFICATION_EMAIL_TO || SITE_CONFIG.email;
 
-    if (supabase) {
-      const { error: insertError } = await supabase
-        .from("inquiries")
-        .insert([{
+    const dbTask = (async () => {
+      if (!supabase) {
+        console.warn(
+          `[Supabase Unconfigured] Inquiry logged locally: From="${sanitizedData.fullName}" <${sanitizedData.email}>`
+        );
+        return;
+      }
+
+      const { error: insertError } = await supabase.from("inquiries").insert([
+        {
           full_name: sanitizedData.fullName,
           email: sanitizedData.email,
           phone: sanitizedData.phone || null,
           subject: sanitizedData.subject,
           message: sanitizedData.message,
-        }]);
+        },
+      ]);
 
       if (insertError) {
-        console.error("[Supabase Database Error - Inquiry Insert]:", insertError);
-        // Don't block — continue to email notification even if DB fails
+        console.error(
+          "[Supabase Database Error - Inquiry Insert]:",
+          insertError
+        );
       }
-    } else {
-      console.warn(
-        `[Supabase Unconfigured] Inquiry logged locally: From="${sanitizedData.fullName}" <${sanitizedData.email}>`
-      );
-    }
+    })();
 
-    // ── Tier 4: Email / Notification Dispatch Hook ───────────────────
-    // If an email service API key (e.g. RESEND_API_KEY) is configured in .env,
-    // the system will forward the notification to the dispatch desk.
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const notificationRecipient =
-      process.env.NOTIFICATION_EMAIL_TO || SITE_CONFIG.email;
+    const emailTask = (async () => {
+      if (!resendApiKey) {
+        console.log(
+          `[Luminex Inquiry Registered]: From="${sanitizedData.fullName}" <${sanitizedData.email}> Subject="${sanitizedData.subject}"`
+        );
+        return;
+      }
 
-    if (resendApiKey) {
       try {
         const resendResponse = await fetch("https://api.resend.com/emails", {
           method: "POST",
-          signal: AbortSignal.timeout(3500),
+          signal: AbortSignal.timeout(5000),
           headers: {
             Authorization: `Bearer ${resendApiKey}`,
             "Content-Type": "application/json",
@@ -170,12 +180,9 @@ Luminex Logistics Dispatch Security System
       } catch (emailError) {
         console.error("[Email Notification Failed]:", emailError);
       }
-    } else {
-      // Development / Default logging
-      console.log(
-        `[Luminex Inquiry Registered]: From="${sanitizedData.fullName}" <${sanitizedData.email}> Subject="${sanitizedData.subject}"`
-      );
-    }
+    })();
+
+    await Promise.allSettled([dbTask, emailTask]);
 
     return NextResponse.json({
       success: true,
